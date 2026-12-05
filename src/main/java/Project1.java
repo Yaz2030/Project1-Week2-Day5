@@ -1,4 +1,7 @@
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Project1 {
@@ -6,37 +9,53 @@ public class Project1 {
         Scanner sc = new Scanner(System.in);
         System.out.println("X & O game \n Computer(X) You(O): ");
         String[][] gameBoard = new String[3][3];
+        ArrayList<String> gifts = new ArrayList<>();
+        gifts.add("Pen");
+        gifts.add("Watch");
+        gifts.add("Glasses");
+        gifts.add("Teddy bear");
+        gifts.add("Headphone");
 
 
-        initalaizeBoard(gameBoard);
-        printBoard(gameBoard);
+        String exit = "y";
+        while (exit.equalsIgnoreCase("y")) {
 
-        while (true) {
-            userPlay(gameBoard, sc);
-            if (checkWinner(gameBoard, "O")) {
-                printBoard(gameBoard);
-                System.out.println("You Win!");
-                break;
-            }
-            if (isBoardFull(gameBoard)) {
-                printBoard(gameBoard);
-                System.out.println("Draw!");
-                break;
-            }
-            computerPlay(gameBoard);
-            if (checkWinner(gameBoard, "X")) {
-                printBoard(gameBoard);
-                System.out.println("Computer Win!");
-                break;
-            }
-            if (isBoardFull(gameBoard)) {
-                printBoard(gameBoard);
-                System.out.println("Draw!");
-                break;
-            }
+
+            initalaizeBoard(gameBoard);
             printBoard(gameBoard);
-        }
 
+            while (true) {
+                userPlay(gameBoard, sc);
+                if (checkWinner(gameBoard, "O")) {
+                    printBoard(gameBoard);
+                    System.out.println("You Win!");
+                    String gift = randomGift(gifts, sc);
+                    System.out.println("Your gift is: " + gift + "!");
+                    break;
+                }
+                if (isBoardFull(gameBoard)) {
+                    printBoard(gameBoard);
+                    System.out.println("Draw!");
+                    break;
+                }
+                computerPlay(gameBoard);
+                if (checkWinner(gameBoard, "X")) {
+                    printBoard(gameBoard);
+                    System.out.println("Computer Win!");
+                    break;
+                }
+                if (isBoardFull(gameBoard)) {
+                    printBoard(gameBoard);
+                    System.out.println("Draw!");
+                    break;
+                }
+                printBoard(gameBoard);
+
+            }
+            sc.nextLine();
+            System.out.print("Are you want to play again? y for yes / any character to exit: ");
+            exit = sc.nextLine();
+        }
 
     }
 
@@ -81,7 +100,15 @@ public class Project1 {
     public static void userPlay(String[][] gameBoard, Scanner sc) {
         while (true) {
             System.out.println("Please enter a number 1-9: ");
-            int number = sc.nextInt();
+            int number;
+
+            try {
+                number = sc.nextInt();
+            }catch (InputMismatchException e){
+                System.out.println("Invalid input! Please enter a number.");
+                sc.nextLine();
+                continue;
+            }
 
             if (number > 9 || number < 1) {
                 System.out.println("Invalid place");
@@ -143,7 +170,33 @@ public class Project1 {
         return true;
     }
 
+    public static String randomGift(ArrayList<String> gifts, Scanner sc) {
+        Collections.shuffle(gifts);
 
+
+
+        while (true) {
+            System.out.println("Enter a number 1-" + gifts.size() + " as you want to collect the gift: ");
+            try {
+                int num = sc.nextInt();
+
+                if (num >= 1 && num <= gifts.size()) {
+                    return gifts.get(num - 1);
+                }
+
+                System.out.println("Pls enter number 1-" + gifts.size() + ": ");
+
+
+            } catch (InputMismatchException e) {
+                System.out.println("Wrong input! pls enter a integer 1-" + gifts.size());
+                sc.nextLine();
+            }
+
+
+        }
+
+
+    }
 }
 
 
