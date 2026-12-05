@@ -7,8 +7,8 @@ public class Project1 {
         Scanner sc = new Scanner(System.in);
         System.out.println("X & O game: ");
 
-
         String[][] gameBoard = new String[3][3];
+        initalaizeBoard(gameBoard);
 
         printBoard(gameBoard);
         computerPlay(gameBoard);
@@ -33,6 +33,17 @@ public class Project1 {
 
         }
         System.out.println("------------------------\n");
+    }
+
+    public static void initalaizeBoard(String[][] gameBoard){
+        for (int i = 0; i < gameBoard.length; i++) {
+            for (int j = 0; j < gameBoard[i].length; j++) {
+                int num = i * 3 + j + 1;
+               gameBoard[i][j] = "" + num;
+            }
+
+
+        }
     }
 
 
